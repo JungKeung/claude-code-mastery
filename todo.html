@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TODO</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style type="text/tailwindcss">
+    .todo-item {
+      @apply flex items-center gap-3 px-4 py-3.5 rounded-2xl
+             border border-white/[0.06] bg-white/[0.03]
+             hover:bg-white/[0.06] hover:border-white/[0.1]
+             dark:text-white/80
+             transition-all duration-200;
+    }
+    .todo-item.done .todo-text {
+      @apply line-through text-white/25;
+    }
+    .todo-input {
+      @apply flex-1 px-4 py-3.5 rounded-2xl text-sm
+             bg-white/[0.04] border border-white/[0.08]
+             text-white placeholder-white/25
+             transition-all duration-200;
+    }
+    .todo-input:focus {
+      @apply outline-none border-indigo-500/60;
+    }
+  </style>
+
+  <style>
+    * { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+
+    /* ── 배경 ── */
+    .dark body  { background: #080808; }
+    body        { background: #f5f5f5; transition: background 0.3s; }
+
+    /* ── 입력창 포커스 글로우 ── */
+    .todo-input:focus {
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+    }
+
+    /* ── 추가 버튼 그라디언트 ── */
+    .btn-add {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      transition: all 0.2s ease;
+    }
+    .btn-add:hover {
+      background: linear-gradient(135deg, #4f52e8 0%, #7c3aed 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(99, 102, 241, 0.35);
+    }
+    .btn-add:active { transform: translateY(0); box-shadow: none; }
+
+    /* ── 체크 링 ── */
+    .check-ring {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.18);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; cursor: pointer;
+      transition: all 0.2s ease;
+      background: transparent;
+    }
+    .check-ring:hover { border-color: #6366f1; }
+    .check-ring.checked {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border-color: transparent;
+    }
+    .check-ring svg { opacity: 0; transform: scale(0.4); transition: all 0.18s cubic-bezier(0.34,1.56,0.64,1); }
+    .check-ring.checked svg { opacity: 1; transform: scale(1); }
+
+    /* ── 삭제 버튼 호버에만 표시 ── */
+    .btn-delete {
+      opacity: 0;
+      color: rgba(255,255,255,0.25);
+      transition: opacity 0.15s, color 0.15s;
+      flex-shrink: 0;
+    }
+    li:hover .btn-delete { opacity: 1; }
+    .btn-delete:hover { color: #f87171; }
+
+    /* ── 진행률 바 ── */
+    .progress-track { height: 2px; background: rgba(255,255,255,0.06); border-radius: 999px; overflow: hidden; }
+    .progress-fill  {
+      height: 100%;
+      background: linear-gradient(90deg, #6366f1, #8b5cf6);
+      border-radius: 999px;
+      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ── 슬라이드인 애니메이션 ── */
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .todo-item { animation: slideDown 0.22s ease forwards; }
+
+    /* ── 빈 상태 떠오르기 ── */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-7px); }
+    }
+    .float-icon { animation: float 3.5s ease-in-out infinite; }
+
+    /* ── 스크롤바 ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 999px; }
+
+    /* ── 라이트모드 오버라이드 ── */
+    html:not(.dark) .check-ring { border-color: rgba(0,0,0,0.2); }
+    html:not(.dark) .check-ring:hover { border-color: #6366f1; }
+    html:not(.dark) .todo-item {
+      background: rgba(0,0,0,0.03);
+      border-color: rgba(0,0,0,0.07);
+    }
+    html:not(.dark) .todo-item:hover {
+      background: rgba(0,0,0,0.055);
+      border-color: rgba(0,0,0,0.12);
+    }
+    html:not(.dark) .todo-item.done .todo-text { color: rgba(0,0,0,0.3); }
+    html:not(.dark) .todo-input {
+      background: rgba(0,0,0,0.04);
+      border-color: rgba(0,0,0,0.1);
+      color: #111;
+    }
+    html:not(.dark) .todo-input::placeholder { color: rgba(0,0,0,0.28); }
+    html:not(.dark) .btn-delete { color: rgba(0,0,0,0.25); }
+    html:not(.dark) .btn-delete:hover { color: #ef4444; }
+    html:not(.dark) .progress-track { background: rgba(0,0,0,0.08); }
+  </style>
+</head>
+
+<body class="min-h-screen transition-colors duration-300">
+<div class="max-w-[460px] mx-auto px-5 py-14">
+
+  <!-- ── 헤더 ── -->
+  <div class="mb-10">
+    <div class="flex items-start justify-between mb-5">
+      <div>
+        <h1 class="text-[28px] font-semibold tracking-tight dark:text-white text-gray-900 leading-none">할 일</h1>
+        <p id="countText" class="mt-2 text-[13px] dark:text-white/35 text-gray-400 font-normal"></p>
+      </div>
+
+      <!-- 다크모드 토글 -->
+      <button id="darkToggle"
+        class="p-2.5 rounded-xl dark:bg-white/[0.05] bg-black/[0.05]
+               dark:hover:bg-white/[0.1] hover:bg-black/[0.08]
+               transition-colors duration-150"
+        aria-label="다크모드 토글">
+        <!-- 해 (라이트 → 클릭하면 다크 해제) -->
+        <svg id="iconSun" class="hidden w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4.22 1.78a1 1 0 011.42 1.42l-.7.7a1 1 0 11-1.42-1.42l.7-.7zM18 9a1 1 0 110 2h-1a1 1 0 110-2h1zM4.22 15.78a1 1 0 001.42-1.42l-.7-.7a1 1 0 00-1.42 1.42l.7.7zM2 11a1 1 0 110-2h1a1 1 0 110 2H2zm13.07 3.07a1 1 0 001.42-1.42l-.7-.7a1 1 0 00-1.42 1.42l.7.7zM10 14a4 4 0 110-8 4 4 0 010 8zm0-2a2 2 0 100-4 2 2 0 000 4zm-5.07-5.07a1 1 0 00-1.42 1.42l.7.7a1 1 0 001.42-1.42l-.7-.7z"/>
+        </svg>
+        <!-- 달 (다크모드일 때 표시) -->
+        <svg id="iconMoon" class="w-4 h-4 dark:text-white/40 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- 진행률 바 -->
+    <div class="progress-track">
+      <div id="progressFill" class="progress-fill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- ── 입력 폼 ── -->
+  <form id="todoForm" class="flex gap-2.5 mb-5">
+    <input
+      id="todoInput"
+      type="text"
+      placeholder="새로운 할 일..."
+      maxlength="100"
+      autocomplete="off"
+      class="todo-input"
+    />
+    <button type="submit" class="btn-add shrink-0 px-5 py-3.5 rounded-2xl text-sm font-medium text-white">
+      추가
+    </button>
+  </form>
+
+  <!-- ── 필터 탭 ── -->
+  <div class="flex gap-1 mb-4">
+    <button data-filter="all"     class="filter-btn active text-[12px] px-3 py-1.5 rounded-lg font-medium transition-all duration-150">전체</button>
+    <button data-filter="active"  class="filter-btn        text-[12px] px-3 py-1.5 rounded-lg font-medium transition-all duration-150">진행중</button>
+    <button data-filter="done"    class="filter-btn        text-[12px] px-3 py-1.5 rounded-lg font-medium transition-all duration-150">완료</button>
+  </div>
+
+  <!-- ── 할 일 목록 ── -->
+  <ul id="todoList" class="space-y-2 min-h-0"></ul>
+
+  <!-- ── 빈 상태 ── -->
+  <div id="emptyState" class="hidden text-center py-14">
+    <div class="float-icon inline-block mb-4">
+      <div class="w-14 h-14 rounded-2xl dark:bg-white/[0.04] bg-black/[0.04]
+                  dark:border-white/[0.06] border-black/[0.06] border
+                  flex items-center justify-center mx-auto">
+        <svg class="w-6 h-6 dark:text-white/20 text-gray-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+        </svg>
+      </div>
+    </div>
+    <p class="text-sm dark:text-white/25 text-gray-400">할 일이 없어요</p>
+    <p class="text-xs dark:text-white/15 text-gray-300 mt-1">위에서 새 항목을 추가해보세요</p>
+  </div>
+
+  <!-- ── 하단 액션 ── -->
+  <div class="mt-5 flex justify-end">
+    <button id="clearDone"
+      class="hidden text-[12px] dark:text-white/20 text-gray-400
+             hover:text-red-400 transition-colors duration-150 px-1 py-1">
+      완료 항목 삭제
+    </button>
+  </div>
+
+</div>
+
+<style>
+  /* 필터 버튼 상태 */
+  .filter-btn {
+    color: rgba(255,255,255,0.3);
+  }
+  .filter-btn.active {
+    background: rgba(99,102,241,0.15);
+    color: #818cf8;
+  }
+  .filter-btn:hover:not(.active) {
+    background: rgba(255,255,255,0.05);
+    color: rgba(255,255,255,0.5);
+  }
+  /* 라이트모드 필터 */
+  html:not(.dark) .filter-btn { color: rgba(0,0,0,0.35); }
+  html:not(.dark) .filter-btn.active { background: rgba(99,102,241,0.1); color: #6366f1; }
+  html:not(.dark) .filter-btn:hover:not(.active) { background: rgba(0,0,0,0.05); color: rgba(0,0,0,0.55); }
+
+  /* 다크모드일 때 todo-item 텍스트 */
+  .dark .todo-item .todo-text { color: rgba(255,255,255,0.75); }
+  html:not(.dark) .todo-item .todo-text { color: rgba(0,0,0,0.75); }
+</style>
+
+<script>
+  // ── 다크모드 ─────────────────────────────────────────
+  const html = document.documentElement;
+  if (localStorage.getItem('darkMode') !== 'false') html.classList.add('dark');
+  else html.classList.remove('dark');
+
+  const darkToggle = document.getElementById('darkToggle');
+  const iconSun    = document.getElementById('iconSun');
+  const iconMoon   = document.getElementById('iconMoon');
+
+  function syncIcons() {
+    const isDark = html.classList.contains('dark');
+    iconSun.classList.toggle('hidden', !isDark);
+    iconMoon.classList.toggle('hidden', isDark);
+  }
+  syncIcons();
+
+  darkToggle.addEventListener('click', () => {
+    html.classList.toggle('dark');
+    localStorage.setItem('darkMode', html.classList.contains('dark'));
+    syncIcons();
+  });
+
+  // ── TODO 로직 ──────────────────────────────────────
+  const form        = document.getElementById('todoForm');
+  const input       = document.getElementById('todoInput');
+  const list        = document.getElementById('todoList');
+  const empty       = document.getElementById('emptyState');
+  const clearBtn    = document.getElementById('clearDone');
+  const countText   = document.getElementById('countText');
+  const progressFill = document.getElementById('progressFill');
+  const filterBtns  = document.querySelectorAll('.filter-btn');
+
+  let todos  = JSON.parse(localStorage.getItem('todos') || '[]');
+  let filter = 'all';
+
+  function save() {
+    localStorage.setItem('todos', JSON.stringify(todos));
+  }
+
+  function updateMeta() {
+    const total     = todos.length;
+    const doneCount = todos.filter(t => t.done).length;
+    const remaining = total - doneCount;
+
+    if (total === 0) {
+      countText.textContent  = '할 일을 추가해보세요';
+      progressFill.style.width = '0%';
+    } else if (remaining === 0) {
+      countText.textContent  = '모두 완료했어요 🎉';
+      progressFill.style.width = '100%';
+    } else {
+      countText.textContent  = `${remaining}개 남음  ·  ${doneCount}개 완료`;
+      progressFill.style.width = `${(doneCount / total) * 100}%`;
+    }
+
+    const hasDone = todos.some(t => t.done);
+    clearBtn.classList.toggle('hidden', !hasDone);
+  }
+
+  function getFiltered() {
+    if (filter === 'active') return todos.filter(t => !t.done);
+    if (filter === 'done')   return todos.filter(t => t.done);
+    return todos;
+  }
+
+  function render() {
+    list.innerHTML = '';
+    const filtered = getFiltered();
+
+    filtered.forEach((todo) => {
+      const realIdx = todos.indexOf(todo);
+
+      const li = document.createElement('li');
+      li.className = 'todo-item' + (todo.done ? ' done' : '');
+
+      // 체크 버튼
+      const checkBtn = document.createElement('button');
+      checkBtn.type = 'button';
+      checkBtn.className = 'check-ring' + (todo.done ? ' checked' : '');
+      checkBtn.setAttribute('aria-label', '완료 토글');
+      checkBtn.innerHTML = `
+        <svg class="w-[10px] h-[10px] text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>`;
+      checkBtn.addEventListener('click', () => {
+        todos[realIdx].done = !todos[realIdx].done;
+        save(); render();
+      });
+
+      // 텍스트
+      const span = document.createElement('span');
+      span.className = 'todo-text flex-1 text-[13.5px] leading-relaxed break-all';
+      span.textContent = todo.text;
+
+      // 삭제 버튼
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'btn-delete';
+      delBtn.setAttribute('aria-label', '삭제');
+      delBtn.innerHTML = `
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>`;
+      delBtn.addEventListener('click', () => {
+        todos.splice(realIdx, 1);
+        save(); render();
+      });
+
+      li.appendChild(checkBtn);
+      li.appendChild(span);
+      li.appendChild(delBtn);
+      list.appendChild(li);
+    });
+
+    // 빈 상태 (전체 또는 필터 기준)
+    empty.classList.toggle('hidden', filtered.length > 0);
+    updateMeta();
+  }
+
+  // 항목 추가 (맨 위에 삽입)
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    todos.unshift({ text, done: false });
+    input.value = '';
+    save(); render();
+  });
+
+  // 완료 항목 전체 삭제
+  clearBtn.addEventListener('click', () => {
+    todos = todos.filter(t => !t.done);
+    save(); render();
+  });
+
+  // 필터 탭
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filter = btn.dataset.filter;
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    });
+  });
+
+  render();
+</script>
+</body>
+</html>

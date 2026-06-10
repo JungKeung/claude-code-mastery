@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김개발 — Frontend Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6366f1',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style type="text/tailwindcss">
+    .section-title {
+      @apply text-2xl font-bold mb-8 relative;
+    }
+    .section-title::after {
+      content: '';
+      @apply block w-10 h-1 bg-indigo-500 rounded mt-2;
+    }
+    .skill-card {
+      @apply bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5;
+    }
+    .skill-category {
+      @apply text-sm font-semibold text-gray-400 uppercase tracking-widest;
+    }
+    .badge {
+      @apply bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 text-xs font-medium px-3 py-1 rounded-full;
+    }
+    .badge-sm {
+      @apply bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 text-xs px-2 py-0.5 rounded;
+    }
+    .project-card {
+      @apply flex flex-col bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5
+             hover:border-indigo-300 dark:hover:border-indigo-700
+             hover:shadow-xl hover:shadow-indigo-100 dark:hover:shadow-indigo-950/50
+             hover:-translate-y-2 hover:scale-[1.01]
+             transition-all duration-300;
+    }
+    .sns-card {
+      @apply flex flex-col items-center justify-center gap-1 p-5 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 hover:border-indigo-400 dark:hover:border-indigo-600 hover:shadow-md hover:-translate-y-1 transition-all duration-200 text-center;
+    }
+    .contact-btn {
+      @apply inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 hover:border-indigo-400 dark:hover:border-indigo-600 hover:text-indigo-500 transition-all duration-200 text-sm font-medium;
+    }
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-white dark:bg-gray-950 text-gray-800 dark:text-gray-100 font-sans transition-colors duration-300">
+
+  <!-- ====== 네비게이션 ====== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white/80 dark:bg-gray-950/80 backdrop-blur border-b border-gray-200 dark:border-gray-800">
+    <nav class="max-w-3xl mx-auto px-6 h-16 flex items-center justify-between">
+      <span class="font-bold text-indigo-500 text-lg">김개발</span>
+      <div class="flex items-center gap-6">
+        <ul class="hidden md:flex gap-8 text-sm font-medium text-gray-600 dark:text-gray-400">
+          <li><a href="#about" class="hover:text-indigo-500 transition-colors">소개</a></li>
+          <li><a href="#skills" class="hover:text-indigo-500 transition-colors">기술</a></li>
+          <li><a href="#experience" class="hover:text-indigo-500 transition-colors">경력</a></li>
+          <li><a href="#projects" class="hover:text-indigo-500 transition-colors">프로젝트</a></li>
+          <li><a href="#sns" class="hover:text-indigo-500 transition-colors">채널</a></li>
+          <li><a href="#contact" class="hover:text-indigo-500 transition-colors">연락처</a></li>
+        </ul>
+      <!-- 다크모드 토글 -->
+      <button id="darkToggle" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors" aria-label="다크모드 토글">
+        <svg id="iconSun" class="hidden w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4.22 1.78a1 1 0 011.42 1.42l-.7.7a1 1 0 11-1.42-1.42l.7-.7zM18 9a1 1 0 110 2h-1a1 1 0 110-2h1zM4.22 15.78a1 1 0 001.42-1.42l-.7-.7a1 1 0 00-1.42 1.42l.7.7zM2 11a1 1 0 110-2h1a1 1 0 110 2H2zm13.07 3.07a1 1 0 001.42-1.42l-.7-.7a1 1 0 00-1.42 1.42l.7.7zM10 14a4 4 0 110-8 4 4 0 010 8zm0-2a2 2 0 100-4 2 2 0 000 4zm-5.07-5.07a1 1 0 00-1.42 1.42l.7.7a1 1 0 001.42-1.42l-.7-.7z"/>
+        </svg>
+        <svg id="iconMoon" class="w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+        </svg>
+      </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-6 pt-24 space-y-32 pb-24">
+
+    <!-- ====== HERO ====== -->
+    <section class="flex flex-col items-center text-center gap-6 py-16">
+      <img src="https://i.pravatar.cc/200?img=12" alt="프로필 사진" class="w-28 h-28 rounded-full object-cover ring-4 ring-indigo-200 dark:ring-indigo-800" />
+      <div>
+        <h1 class="text-4xl font-bold mb-2">김개발</h1>
+        <p class="text-xl text-indigo-500 font-semibold mb-4">Frontend Developer</p>
+        <p class="text-gray-500 dark:text-gray-400 max-w-md mx-auto leading-relaxed">
+          사용자 경험을 최우선으로 생각하는 프론트엔드 개발자입니다.
+        </p>
+      </div>
+      <a href="#" class="inline-flex items-center gap-2 bg-indigo-500 hover:bg-indigo-600 text-white px-6 py-3 rounded-full font-semibold transition-colors text-sm">
+        이력서 PDF 다운로드
+      </a>
+    </section>
+
+    <!-- ====== ABOUT ====== -->
+    <section id="about">
+      <h2 class="section-title">소개</h2>
+      <p class="text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl">
+        3년차 프론트엔드 개발자로, React와 TypeScript를 주로 사용합니다.
+        깔끔한 UI와 성능 최적화에 관심이 많으며, 팀 협업을 중시합니다.
+        최근에는 접근성(a11y)과 웹 성능 측정에 깊은 관심을 갖고 공부하고 있습니다.
+      </p>
+    </section>
+
+    <!-- ====== SKILLS ====== -->
+    <section id="skills">
+      <h2 class="section-title">기술 스택</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="skill-card">
+          <h3 class="skill-category">Frontend</h3>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="badge">HTML5</span><span class="badge">CSS3</span>
+            <span class="badge">JavaScript</span><span class="badge">TypeScript</span>
+            <span class="badge">React</span><span class="badge">Vue.js</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3 class="skill-category">Styling</h3>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="badge">TailwindCSS</span><span class="badge">SCSS</span>
+            <span class="badge">Styled-Components</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3 class="skill-category">Tools & Infra</h3>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="badge">Git</span><span class="badge">Vite</span>
+            <span class="badge">Webpack</span><span class="badge">Figma</span>
+            <span class="badge">Node.js</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== EXPERIENCE ====== -->
+    <section id="experience">
+      <h2 class="section-title">경력</h2>
+      <ol class="relative border-l border-indigo-200 dark:border-indigo-800 space-y-10 ml-4">
+        <li class="pl-8 relative">
+          <span class="absolute -left-2 top-1.5 w-4 h-4 rounded-full bg-indigo-500"></span>
+          <p class="text-sm text-gray-400 mb-1">2023.03 — 현재</p>
+          <h3 class="font-bold text-lg">(주)테크스타트업</h3>
+          <p class="text-indigo-400 text-sm mb-2">Frontend Developer</p>
+          <p class="text-gray-500 dark:text-gray-400 text-sm">React 기반 관리자 대시보드 개발, 사내 디자인 시스템 구축</p>
+        </li>
+        <li class="pl-8 relative">
+          <span class="absolute -left-2 top-1.5 w-4 h-4 rounded-full bg-indigo-300 dark:bg-indigo-700"></span>
+          <p class="text-sm text-gray-400 mb-1">2022.01 — 2023.02</p>
+          <h3 class="font-bold text-lg">(주)웹에이전시</h3>
+          <p class="text-indigo-400 text-sm mb-2">Junior Developer</p>
+          <p class="text-gray-500 dark:text-gray-400 text-sm">반응형 웹 퍼블리싱, jQuery 기반 레거시 유지보수</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ====== PROJECTS ====== -->
+    <section id="projects">
+      <h2 class="section-title">프로젝트</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="project-card">
+          <h3 class="font-bold text-base mb-1">쇼핑몰 웹앱</h3>
+          <p class="text-xs text-gray-400 mb-3">2023.06 — 2023.09</p>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 flex-1">상품 검색, 장바구니, 결제 기능을 포함한 풀스택 쇼핑몰</p>
+          <div class="flex flex-wrap gap-1 mb-4">
+            <span class="badge-sm">React</span><span class="badge-sm">TailwindCSS</span><span class="badge-sm">MongoDB</span>
+          </div>
+          <div class="flex gap-3 text-sm">
+            <a href="#" class="text-indigo-400 hover:text-indigo-500 transition-colors">GitHub →</a>
+            <a href="#" class="text-indigo-400 hover:text-indigo-500 transition-colors">데모 →</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <h3 class="font-bold text-base mb-1">날씨 대시보드</h3>
+          <p class="text-xs text-gray-400 mb-3">2023.01 — 2023.02</p>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 flex-1">현재 위치 기반 날씨 정보 및 7일 예보 시각화</p>
+          <div class="flex flex-wrap gap-1 mb-4">
+            <span class="badge-sm">JavaScript</span><span class="badge-sm">TailwindCSS</span><span class="badge-sm">OpenWeather API</span>
+          </div>
+          <div class="flex gap-3 text-sm">
+            <a href="#" class="text-indigo-400 hover:text-indigo-500 transition-colors">GitHub →</a>
+            <a href="#" class="text-indigo-400 hover:text-indigo-500 transition-colors">데모 →</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <h3 class="font-bold text-base mb-1">개인 블로그</h3>
+          <p class="text-xs text-gray-400 mb-3">2022.10 — 2022.12</p>
+          <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 flex-1">정적 사이트 기반 개인 기술 블로그</p>
+          <div class="flex flex-wrap gap-1 mb-4">
+            <span class="badge-sm">HTML</span><span class="badge-sm">CSS</span><span class="badge-sm">JavaScript</span>
+          </div>
+          <div class="flex gap-3 text-sm">
+            <a href="#" class="text-indigo-400 hover:text-indigo-500 transition-colors">GitHub →</a>
+            <a href="#" class="text-indigo-400 hover:text-indigo-500 transition-colors">데모 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== SNS / 채널 ====== -->
+    <section id="sns">
+      <h2 class="section-title">채널 &amp; SNS</h2>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mb-8">개발 블로그, 영상, SNS를 통해 지식을 공유하고 있습니다.</p>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+
+        <!-- GitHub -->
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="sns-card group">
+          <svg class="w-8 h-8 text-gray-700 dark:text-gray-300 group-hover:text-black dark:group-hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.57.1.78-.25.78-.55v-2.02c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.24.73-1.53-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.95 10.95 0 015.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.7 5.38-5.27 5.66.41.36.78 1.06.78 2.13v3.16c0 .3.2.66.79.55A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/>
+          </svg>
+          <span class="text-sm font-semibold mt-2">GitHub</span>
+          <span class="text-xs text-gray-400 mt-0.5">@kimdev</span>
+        </a>
+
+        <!-- YouTube -->
+        <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" class="sns-card group">
+          <svg class="w-8 h-8 text-red-500 group-hover:text-red-600 transition-colors" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M23.5 6.19a3.02 3.02 0 00-2.12-2.14C19.55 3.5 12 3.5 12 3.5s-7.55 0-9.38.55A3.02 3.02 0 00.5 6.19 31.7 31.7 0 000 12a31.7 31.7 0 00.5 5.81 3.02 3.02 0 002.12 2.14C4.45 20.5 12 20.5 12 20.5s7.55 0 9.38-.55a3.02 3.02 0 002.12-2.14A31.7 31.7 0 0024 12a31.7 31.7 0 00-.5-5.81zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/>
+          </svg>
+          <span class="text-sm font-semibold mt-2">YouTube</span>
+          <span class="text-xs text-gray-400 mt-0.5">개발 튜토리얼</span>
+        </a>
+
+        <!-- Instagram -->
+        <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="sns-card group">
+          <svg class="w-8 h-8 text-pink-500 group-hover:text-pink-600 transition-colors" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.336 3.608 1.31.975.975 1.248 2.242 1.31 3.608.058 1.266.07 1.646.07 4.849s-.012 3.583-.07 4.85c-.062 1.366-.335 2.632-1.31 3.607-.975.976-2.242 1.249-3.608 1.311-1.266.058-1.646.07-4.85.07s-3.584-.012-4.849-.07c-1.366-.062-2.633-.335-3.608-1.311-.975-.975-1.248-2.241-1.31-3.607C2.175 15.746 2.163 15.366 2.163 12s.012-3.584.07-4.849c.062-1.366.335-2.633 1.31-3.608.975-.974 2.242-1.248 3.608-1.31C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.014 7.052.072 5.197.157 3.355.673 2.014 2.014.673 3.355.157 5.197.072 7.052.014 8.332 0 8.741 0 12c0 3.259.014 3.668.072 4.948.085 1.855.601 3.697 1.942 5.038 1.341 1.341 3.183 1.857 5.038 1.942C8.332 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 1.855-.085 3.697-.601 5.038-1.942 1.341-1.341 1.857-3.183 1.942-5.038.058-1.28.072-1.689.072-4.948 0-3.259-.014-3.668-.072-4.948-.085-1.855-.601-3.697-1.942-5.038C20.645.673 18.803.157 16.948.072 15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+          </svg>
+          <span class="text-sm font-semibold mt-2">Instagram</span>
+          <span class="text-xs text-gray-400 mt-0.5">@kimdev_dev</span>
+        </a>
+
+        <!-- X (Twitter) -->
+        <a href="https://x.com/" target="_blank" rel="noopener noreferrer" class="sns-card group">
+          <svg class="w-8 h-8 text-gray-700 dark:text-gray-300 group-hover:text-black dark:group-hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+          <span class="text-sm font-semibold mt-2">X (Twitter)</span>
+          <span class="text-xs text-gray-400 mt-0.5">@kimdev</span>
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="sns-card group">
+          <svg class="w-8 h-8 text-blue-600 group-hover:text-blue-700 transition-colors" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+          <span class="text-sm font-semibold mt-2">LinkedIn</span>
+          <span class="text-xs text-gray-400 mt-0.5">김개발</span>
+        </a>
+
+        <!-- Velog -->
+        <a href="https://velog.io/" target="_blank" rel="noopener noreferrer" class="sns-card group">
+          <svg class="w-8 h-8 text-green-500 group-hover:text-green-600 transition-colors" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M3 0C1.338 0 0 1.338 0 3v18c0 1.662 1.338 3 3 3h18c1.662 0 3-1.338 3-3V3c0-1.662-1.338-3-3-3H3zm6.883 6.25c.63 0 1.053.3 1.268.9l2.378 7.228c.067.215.122.41.163.588.04.177.07.354.088.529h.05c.04-.353.131-.762.274-1.225l2.31-7.12c.206-.6.632-.9 1.279-.9.332 0 .612.1.84.298.226.2.34.45.34.75 0 .155-.03.313-.088.474L15.633 17.3c-.244.705-.732 1.058-1.465 1.058h-.648c-.724 0-1.21-.353-1.455-1.058L9.07 7.772A1.46 1.46 0 018.98 7.3c0-.3.11-.55.33-.75.22-.2.495-.3.827-.3h-.254z"/>
+          </svg>
+          <span class="text-sm font-semibold mt-2">Velog</span>
+          <span class="text-xs text-gray-400 mt-0.5">기술 블로그</span>
+        </a>
+
+        <!-- Notion (포트폴리오) -->
+        <a href="https://notion.so/" target="_blank" rel="noopener noreferrer" class="sns-card group">
+          <svg class="w-8 h-8 text-gray-700 dark:text-gray-300 group-hover:text-black dark:group-hover:text-white transition-colors" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.14c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/>
+          </svg>
+          <span class="text-sm font-semibold mt-2">Notion</span>
+          <span class="text-xs text-gray-400 mt-0.5">포트폴리오</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ====== CONTACT ====== -->
+    <section id="contact">
+      <h2 class="section-title">연락처</h2>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href="mailto:kimdev@example.com" class="contact-btn">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          kimdev@example.com
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====== 푸터 ====== -->
+  <footer class="border-t border-gray-100 dark:border-gray-800 mt-24 py-16 text-center text-sm text-gray-400">
+    © 2026 김개발. Built with HTML, TailwindCSS & JavaScript.
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

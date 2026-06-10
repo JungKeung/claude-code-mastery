@@ -1,0 +1,22 @@
+# Claude Code 설정 (로컬 전용)
+.claude/
+
+# OS 생성 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 에디터 설정
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 임시 파일
+*.tmp
+*.log
+tset
+
+# Node.js (로컬 서버 사용 시)
+node_modules/
+npm-debug.log*
